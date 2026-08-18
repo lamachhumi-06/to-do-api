@@ -1,103 +1,39 @@
-# Collaborative To-Do List REST API
+# To-Do List REST API
 
-A production-ready Express + MongoDB/Mongoose REST API implementing the assignment requirements for a collaborative To-Do List application.
+A simple Express + MongoDB REST API for managing tasks.
 
-## Tech stack
-- Node.js
-- Express 5
-- MongoDB
-- Mongoose
-- dotenv
-- Postman for API testing
-
-## Project structure
-
-```text
-server/
-├── middleware/
-│   └── errorHandler.js
-├── models/
-│   └── Task.js
-├── routes/
-│   └── taskRoutes.js
-├── .env.example
-├── .gitignore
-├── index.js
-├── package.json
-└── package-lock.json
-postman/
-└── todo-api.postman_collection.json
-```
-
-## 1. Install dependencies
+## Setup
 
 ```bash
 cd server
 npm install
-```
-
-## 2. Configure MongoDB
-
-Copy `.env.example` to `.env` and update the connection string if needed:
-
-```env
-PORT=4000
-MONGO_URI=mongodb://localhost:27017/tododb
-NODE_ENV=development
-```
-
-## 3. Start the API
-
-```bash
 npm start
 ```
 
-Development mode:
+The API runs at `http://localhost:4000`.
 
-```bash
-npm run dev
-```
+## Endpoints
 
-The API runs at `http://localhost:4000` by default.
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/tasks` | Create task |
+| GET | `/api/tasks` | Get all tasks |
+| GET | `/api/tasks/:id` | Get task by ID |
+| PATCH | `/api/tasks/:id` | Update task |
+| DELETE | `/api/tasks/:id` | Delete task |
 
-## 4. Endpoints
-
-| Method | Endpoint | Purpose | Success |
-|---|---|---|---|
-| POST | `/api/tasks` | Create task | 201 |
-| GET | `/api/tasks` | Read all tasks | 200 |
-| GET | `/api/tasks?completed=true` | Filter completed tasks | 200 |
-| GET | `/api/tasks/:id` | Read one task | 200 / 404 |
-| PATCH | `/api/tasks/:id` | Update task | 200 / 404 |
-| DELETE | `/api/tasks/:id` | Delete task | 204 / 404 |
-| GET | `/health` | API/database health | 200 |
-
-## Task schema
-
-- `id`: MongoDB ObjectId exposed as a resource identifier
-- `title`: required, trimmed, 1–100 characters
-- `description`: optional string
-- `isCompleted`: boolean, defaults to `false`
-- `dueDate`: optional date/timestamp
-- `createdAt`: automatic timestamp
-- `updatedAt`: automatic timestamp
-
-## Example POST body
+## Task Schema
 
 ```json
 {
-  "title": "Finish REST API assignment",
-  "description": "Complete implementation and testing",
-  "isCompleted": false,
-  "dueDate": "2026-08-20T18:00:00.000Z"
+  "title": "string (required)",
+  "description": "string (optional)",
+  "isCompleted": "boolean",
+  "dueDate": "date (optional)",
+  "createdAt": "date (auto)",
+  "updatedAt": "date (auto)"
 }
 ```
-
-## Validation and error handling
-
-- Missing/empty title: `400 Bad Request`
-- Title over 100 characters: `400 Bad Request`
-- Invalid `completed` query value: `400 Bad Request`
 - Invalid MongoDB task ID: `400 Bad Request`
 - Existing task not found: `404 Not Found`
 - Unexpected runtime/database errors: `500 Internal Server Error`
